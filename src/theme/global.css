@@ -1,0 +1,44 @@
+:root {
+  --capp-bg: #fdfaf7;
+  --capp-paper: #f4ece2;
+  --capp-coffee: #6f4e37;
+  --capp-milk: #d2b48c;
+  --capp-foam: #ffffff;
+  --capp-text: #4a3a30;
+
+  --capp-caramel: #c68e17;
+  --capp-mocha-dark: #4a3226;
+  --capp-rust: #a13d2c;
+  --capp-cream-muted: #e8ddd0;
+  --capp-border: #ddc9b4;
+  --capp-shadow: rgba(74, 58, 48, 0.12);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--capp-bg);
+  color: var(--capp-text);
+  font-family:
+    'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 現場操作要求大字體大按鈕，統一把互動元件的最小點擊區域抬高 */
+button,
+.n-button {
+  min-height: 40px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--capp-milk);
+  border-radius: 4px;
+}
