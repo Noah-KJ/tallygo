@@ -101,24 +101,3 @@ interface PrintRequest {
 
 已用 `vue-tsc --noEmit` 驗證通過型別檢查，也實際跑過 `vite build` 確認 Side Panel + 獨立分頁 + background service worker 能正常打包出 `dist/`。
 
-## 尚未實作
-
-- 上架 Chrome Web Store 後，回來幫 `manifest.config.ts` 補 `key` 欄位鎖定正式 extension ID
-- 實體印表機的真人測試（目前只驗證過 JSON 組裝邏輯，Print Server 本身收到請求後也還沒真的接印表機，只有 log 代替）
-- Chrome 裡實際點過一輪的 runtime 測試（目前只有 typecheck + build 驗證過，UI 互動細節還沒人眼看過）
-
-## 開發環境設定
-
-```bash
-npm install
-npm run dev        # CRXJS 開發模式，載入 dist/ 到 chrome://extensions
-```
-
-第一次測試流程：
-
-1. `npm run dev` 後去 `chrome://extensions` 開發人員模式，「載入未封裝項目」指到 `dist/`，記下卡片上顯示的擴充功能 ID
-2. 把這個 ID 加一行到 Print Server 那邊的 `allowed_origins.txt`（不在這個 repo 裡，在 Print Server 的部署目錄）
-3. 啟動 Print Server（Go 專案，預設監聽 `:5001`）
-4. 點瀏覽器工具列的擴充功能圖示，會直接開啟 Side Panel（不是彈出小 popup）
-5. 在 Side Panel 點「系統設定」按鈕開獨立分頁，展開「基本設定 / Print Server」，填社區名稱跟 Print Server 網址（預設建議 `http://localhost:5001`）按確認——這時才會真的送 `dummy_id` 請求驗證連得到，成功就存起來、隱藏輸入框
-6. 在同一個「系統設定」分頁新增至少一個操作員、一個收支品項，才能回到 Side Panel 開始「開立收據」測試
